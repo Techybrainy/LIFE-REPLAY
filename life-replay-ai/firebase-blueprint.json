@@ -1,0 +1,49 @@
+{
+  "entities": {
+    "Entry": {
+      "title": "Journal Entry",
+      "description": "A daily log entry with AI-generated reflections.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who owns this entry." },
+        "content": { "type": "string", "description": "The raw text of the journal entry." },
+        "date": { "type": "string", "format": "date-time", "description": "The date of the entry." },
+        "tags": { "type": "array", "items": { "type": "string" }, "description": "User-defined tags (mood, people, location)." },
+        "narrative": { "type": "string", "description": "AI-generated story version of the day." },
+        "scenarios": { "type": "array", "items": { "type": "string" }, "description": "AI-generated 'what if' scenarios." },
+        "insights": {
+          "type": "object",
+          "properties": {
+            "emotional": { "type": "string" },
+            "productivity": { "type": "string" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "content", "date", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Public and private user data.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/entries/{entryId}": {
+      "schema": "Entry",
+      "description": "Collection of journal entries."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    }
+  }
+}
